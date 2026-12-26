@@ -20,3 +20,8 @@ secrets:
 
 volumes:
   mariadb_data:
+      driver: local
+      driver_opts:
+        type: none
+        o: bind
+        device: /home/wschafer/data/mariadb
