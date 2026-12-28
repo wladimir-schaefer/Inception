@@ -1,5 +1,5 @@
 all:
-	mkdir -p /home/wschafer/data/mariadb
+	mkdir -p /home/wschafer/data/mariadb /home/wschafer/data/wordpress
 	docker compose -f srcs/docker-compose.yml up --build -d
 
 
