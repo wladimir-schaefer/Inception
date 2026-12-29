@@ -8,9 +8,13 @@ db_password=$(cat /run/secrets/db_password)
 mkdir -p /var/www/html /run/php
 cd /var/www/html
 
-until mariadb -h "$MYSQL_HOST" -u "$MYSQL_USER" -p"$db_password" "$MYSQL_DATABASE" -e "SELECT 1"; do
+until mariadb -h "$MYSQL_HOST" -u "$MYSQL_USER" \
+    -p"$db_password" "$MYSQL_DATABASE" -e "SELECT 1"; do
+    echo "Waiting for MariaDB..."
     sleep 1
 done
+
+echo "MariaDB connection established"
 
 if [ ! -f wp-load.php ]; then
     wp core download --allow-root
