@@ -6,8 +6,13 @@ RUN apt-get update && \
     
 COPY conf/default.conf /etc/nginx/sites-available/default
 
-#Generate or configure an SSL certificate.
-
+RUN mkdir -p /etc/nginx/ssl && \
+    openssl req -x509 -nodes -days 365 \
+    -newkey rsa:2048 \
+    -keyout /etc/nginx/ssl/nginx.key \
+    -out /etc/nginx/ssl/nginx.crt \
+    -subj "/CN=wschafer.42.fr" \
+    -addext "subjectAltName=DNS:wschafer.42.fr"
 
 EXPOSE 443
 
